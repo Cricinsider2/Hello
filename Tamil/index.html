@@ -1,694 +1,133 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>TG_@Cricinsider365</title><link rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"><link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"><style>
-* {
-    box-sizing: border-box;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Channel Slots</title>
+    <style>
+        /* General Body Styling */
+        body {
+            background-color: black; /* Dark background */
+            color: white; /* Light text for contrast */
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center; /* Centers text globally */
+        }
 
-body {
-    margin: 0;
-    background: #05070f;
-    color: white;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    padding-bottom: 50px;
-}
+        /* Channel Grid Container */
+        .channel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Responsive grid */
+            gap: 15px; /* Space between grid items */
+            padding: 20px; /* Padding around the grid */
+            max-width: 1200px; /* Maximum grid width */
+            margin: auto; /* Center the grid */
+        }
 
-/* HEADER */
-.search-box {
-    background: #0b0f1a;
-    border: 1px solid #1f2a44;
-    padding: 8px 12px;
-    border-radius: 20px;
-    color: white;
-    outline: none;
-}
+        /* Channel Slot Styling */
+        .tvv-item {
+            background-color: #1e1e1e; /* Slightly lighter black for cards */
+            border: 2px solid #333; /* Subtle border */
+            border-radius: 10px; /* Rounded corners */
+            padding: 10px; /* Space inside each slot */
+            transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth animation */
+            cursor: pointer; /* Pointer cursor on hover */
+        }
 
-.search-box::placeholder {
-    color: #6b7280;
-}
+        /* Image Styling */
+        .tvv-item img {
+            width: 100%; /* Full width image */
+            height: auto; /* Maintain aspect ratio */
+            border-radius: 5px; /* Rounded image corners */
+            margin-bottom: 8px;
+        }
 
-.search-box:focus {
-    border-color: #00ffff;
-    box-shadow: 0 0 8px #00ffff;
-}
+        /* Channel Name Styling */
+        .tvv-name {
+            font-weight: bold;
+            font-size: 1rem; /* Adjust font size */
+            color: white; /* White text */
+            text-transform: capitalize; /* Capitalize channel names */
+        }
 
-/* CARD */
-.match-tile {
-    background: #0b0f1a;
-    border-radius: 28px;
-    border: 1px solid #1f2a44;
-    overflow: hidden;
-    transition: 0.25s;
-    display: flex;
-    flex-direction: column;
-    box-shadow: 0 0 10px rgba(0, 255, 255, 0.05);
-}
+        /* Hover Effects */
+        .tvv-item:hover {
+            transform: scale(1.05); /* Slight zoom effect */
+            box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.3); /* Glow effect */
+            border-color: white; /* Highlight border */
+        }
 
-.match-tile:hover {
-    transform: translateY(-5px);
-    border-color: #00ffff;
-    box-shadow:
-        0 0 10px #00ffff,
-        0 0 25px rgba(0, 255, 255, 0.3);
-}
+        /* Responsive Adjustments */
+        @media (max-width: 600px) {
+            .channel-grid {
+                grid-template-columns: repeat(2, 1fr); /* 2 columns for smaller screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>TV Channel Slots</h1>
 
-/* IMAGE */
-.img-wrapper {
-    height: 200px;
-    overflow: hidden;
-    position: relative;
-    background: #111827;
-}
+    <!-- Channel Slots Container -->
+    <div class="channel-grid">
+        <!-- Channel Slot 1 -->
+        <a href="http://insiderlive.pages.dev/Tnt1" class="tvv-item">
+            <img src="https://i.postimg.cc/LXP7342X/1200x600wa.png" alt="Channel 1">
+            <div class="tvv-name">TNT 1</div>
+        </a>
 
-.match-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
+        <!-- Channel Slot 2 -->
+        <a href="http://insiderlive.pages.dev/Tnt2" class="tvv-item">
+            <img src="https://i.postimg.cc/LXP7342X/1200x600wa.png" alt="Channel 2">
+            <div class="tvv-name">TNT 2</div>
+        </a>
 
-/* LIVE */
-.live-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: #ff0033;
-    color: white;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 30px;
-    box-shadow: 0 0 12px #ff0033;
-}
+        <!-- Channel Slot 3 -->
+        <a href="http://insiderlive.pages.dev/Tnt3" class="tvv-item">
+            <img src="https://i.postimg.cc/LXP7342X/1200x600wa.png" alt="Channel 3">
+            <div class="tvv-name">TNT 3</div>
+        </a>
 
-/* LANGUAGE */
-.lang-badge {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    background: #00ffff;
-    color: black;
-    font-size: 11px;
-    font-weight: bold;
-    padding: 3px 8px;
-    border-radius: 20px;
-}
+        <!-- Channel Slot 4 -->
+        <a href="http://insiderlive.pages.dev/Tnt4" class="tvv-item">
+            <img src="https://i.postimg.cc/LXP7342X/1200x600wa.png" alt="Channel 4">
+            <div class="tvv-name">TNT 4</div>
+        </a>
 
-/* WATCH BUTTON */
-.btn-watch {
-    background: #00ffff;
-    color: black;
-    padding: 14px;
-    border-radius: 16px;
-    text-align: center;
-    font-weight: 800;
-    cursor: pointer;
-    margin-top: auto;
-    transition: 0.2s;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
+        <!-- Channel Slot 5 -->
+        <a href="http://insiderlive.pages.dev/Tnt5" class="tvv-item">
+            <img src="https://i.postimg.cc/LXP7342X/1200x600wa.png" alt="Channel 5">
+            <div class="tvv-name">TNT 5</div>
+        </a>
 
-.btn-watch:hover {
-    background: #7fffff;
-    transform: scale(1.02);
-}
+        <!-- Channel Slot 6 -->
+        <a href="http://insiderlive.pages.dev/Willow" class="tvv-item">
+            <img src="https://i.postimg.cc/gkHfqJGp/f2570ffcbce276a93baf8dd15009347e-fgraphic.jpg" alt="Channel 6">
+            <div class="tvv-name">Willow Cricket</div>
+        </a>
+<!-- Channel Slot 7 -->
+        <a href="http://insiderlive.pages.dev/WillowXtra" class="tvv-item">
+            <img src="https://i.postimg.cc/dtXJtWrV/IMG-20241023-022558-071.jpg" alt="Channel 7">
+            <div class="tvv-name">Willow Xtra Cricket</div>
+        </a>
 
-.btn-watch:active {
-    transform: scale(0.98);
-}
+        <!-- Channel Slot 8 -->
+        <a href="https://example.com/channel8" class="tvv-item">
+            <img src="https://via.placeholder.com/150" alt="Channel 8">
+            <div class="tvv-name">Channel 8</div>
+        </a>
 
-.btn-watch.not-live {
-    background: #111827;
-    color: #666;
-    cursor: not-allowed;
-}
+        <!-- Channel Slot 9 -->
+        <a href="https://example.com/channel9" class="tvv-item">
+            <img src="https://via.placeholder.com/150" alt="Channel 9">
+            <div class="tvv-name">Channel 9</div>
+        </a>
 
-/* MODAL */
-.modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.92);
-    z-index: 9999;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.modal-content {
-    background: #0b0f1a;
-    width: 100%;
-    max-width: 350px;
-    padding: 30px;
-    border-radius: 25px;
-    border: 1px solid #1f2a44;
-    text-align: center;
-    box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
-}
-
-.quality-btn {
-    background: #111827;
-    border: 1px solid #1f2a44;
-    width: 100%;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 15px;
-    font-weight: bold;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    cursor: pointer;
-    transition: 0.2s;
-    color: white;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.quality-btn:hover {
-    background: #00ffff;
-    color: black;
-}
-
-.quality-btn:active {
-    transform: scale(0.98);
-}
-
-.close-btn {
-    margin-top: 10px;
-    color: #ff0033;
-    cursor: pointer;
-    font-weight: bold;
-    padding: 10px;
-}
-
-.close-btn:hover {
-    color: #ff6680;
-}
-
-/* LOADING */
-.loading {
-    text-align: center;
-    color: #00ffff;
-    padding: 40px 10px;
-}
-
-.error-message {
-    text-align: center;
-    color: #ff0033;
-    padding: 40px 10px;
-}
-
-/* MOBILE */
-@media (max-width: 640px) {
-    body {
-        padding: 20px;
-    }
-
-    .img-wrapper {
-        height: 190px;
-    }
-
-    .match-tile {
-        border-radius: 22px;
-    }
-.modal-content {
-        max-width: 100%;
-    }
-}
-</style></head><body class="max-w-7xl mx-auto"><!-- HEADER --><div class="flex justify-between items-center mb-10"><div class="text-2xl font-black">
-    ⚡ FEMCODE WEB
-</div>
-
-<div class="relative">
-
-    <i
-        id="search-icon"
-        class="fas fa-search text-xl cursor-pointer text-cyan-400"
-    ></i>
-
-    <input
-        type="text"
-        id="search"
-        placeholder="Search..."
-        class="search-box absolute right-0 top-8 hidden w-48"
-    >
-
-</div>
-
-</div><!-- MATCHES --><div
-    id="matches-container"
-    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
->
-    <div class="loading col-span-full">
-        Loading matches...
+        <!-- Channel Slot 10 -->
+        <a href="https://example.com/channel10" class="tvv-item">
+            <img src="https://via.placeholder.com/150" alt="Channel 10">
+            <div class="tvv-name">Channel 10</div>
+        </a>
     </div>
-</div><!-- QUALITY MODAL
-     IMPORTANT:
-     This is OUTSIDE matches-container
---><div id="quality-modal" class="modal-overlay"><div class="modal-content">
-
-    <h3 class="text-xl font-bold mb-5">
-        Select Stream
-    </h3>
-
-    <div id="quality-list"></div>
-
-    <div id="close-modal" class="close-btn">
-        CLOSE
-    </div>
-
-</div>
-
-</div><script>
-
-/* =========================================
-   CONFIG
-========================================= */
-
-const DATA_URL =
-    "https://raw.githubusercontent.com/doctor-8trange/zyphx8/refs/heads/main/data/fancode.m3u";
-
-const PLAYER_URL =
-    "http://fancodee1.pages.dev/Fc?url=";
-
-
-/* =========================================
-   ELEMENTS
-========================================= */
-
-const container =
-    document.getElementById("matches-container");
-
-const search =
-    document.getElementById("search");
-
-const searchIcon =
-    document.getElementById("search-icon");
-
-const modal =
-    document.getElementById("quality-modal");
-
-const qualityList =
-    document.getElementById("quality-list");
-
-const closeModalButton =
-    document.getElementById("close-modal");
-
-
-let allMatches = [];
-
-
-/* =========================================
-   ESCAPE HTML
-========================================= */
-
-function escapeHTML(value) {
-
-    if (value === null || value === undefined) {
-        return "";
-    }
-
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
-
-
-/* =========================================
-   GET MATCH VALUES
-========================================= */
-
-function getTitle(match) {
-
-    return (
-        match.title ||
-        match.match_name ||
-        match.name ||
-        "Match"
-    );
-}
-
-
-function getEvent(match) {
-
-    return (
-        match.event_name ||
-        match.event ||
-        "Tournament"
-    );
-}
-
-
-function getImage(match) {
-
-    return (
-        match.src ||
-        match.image ||
-        match.image_url ||
-        "https://www.fancode.com/skillup-uploads/cms-media/Cricket_Fallback_Old_match-card.jpg"
-    );
-}
-
-
-function getStartTime(match) {
-
-    return (
-        match.startTime ||
-        match.start_time ||
-        match.start_time_text ||
-        ""
-    );
-}
-
-
-function getLanguage(match) {
-
-    return (
-        match.language ||
-        match.lang ||
-        "MULTI"
-    );
-}
-
-
-function isLive(match) {
-
-    return String(match.status || "")
-        .toUpperCase()
-        .trim() === "LIVE";
-}
-
-
-/* =========================================
-   GET STREAM URL
-========================================= */
-
-function getStreamURL(match) {
-
-    return (
-        match.adfree_url ||
-        match.adfreeUrl ||
-        match.ad_free_url ||
-        match.url ||
-        ""
-    );
-}
-
-
-/* =========================================
-   LOAD JSON
-========================================= */
-
-async function initApp() {
-
-    try {
-
-        const response =
-            await fetch(DATA_URL, {
-                cache: "no-store"
-            });
-
-        if (!response.ok) {
-            throw new Error(
-                "HTTP Error: " + response.status
-            );
-        }
-
-        const data =
-            await response.json();
-
-        console.log("JSON DATA:", data);
-
-        if (Array.isArray(data)) {
-allMatches = data;
-
-        } else if (
-            data &&
-            Array.isArray(data.matches)
-        ) {
-
-            allMatches = data.matches;
-
-        } else {
-
-            allMatches = [];
-
-        }
-
-        renderMatches(allMatches);
-
-    } catch (error) {
-
-        console.error(
-            "JSON Loading Error:",
-            error
-        );
-
-        container.innerHTML = 
-;
-
-        return;
-    }
-
-
-    matches.forEach(function(match) {
-
-        const live =
-            isLive(match);
-
-        const card =
-            document.createElement("div");
-
-        card.className =
-            "match-tile";
-
-
-        card.innerHTML = 
-
-            <div class="img-wrapper">
-
-                <img
-                    src="${escapeHTML(getImage(match))}"
-                    class="match-img"
-                    alt="${escapeHTML(getTitle(match))}"
-                    loading="lazy"
-                    onerror="
-                        this.onerror=null;
-                        this.src='https://www.fancode.com/skillup-uploads/cms-media/Cricket_Fallback_Old_match-card.jpg';
-                    "
-                >
-
-                ${
-                    live
-                        ? <span class="live-badge">LIVE</span>
-                        : ""
-                }
-
-                <span class="lang-badge">
-                    ${escapeHTML(getLanguage(match))}
-                </span>
-
-            </div>
-
-
-            <div class="p-6 flex flex-col flex-grow">
-
-                <h3 class="font-bold text-lg">
-                    ${escapeHTML(getTitle(match))}
-                </h3>
-
-                <p class="text-gray-400 text-xs mt-2">
-                    ${escapeHTML(getEvent(match))}
-                </p>
-
-                <p class="text-gray-500 text-xs mt-1 mb-5">
-                    ${escapeHTML(getStartTime(match))}
-                </p>
-
-                <div class="
-                    btn-watch
-                    ${live ? "" : "not-live"}
-                ">
-
-                    ${
-                        live
-                            ? "WATCH LIVE"
-                            : "NOT LIVE"
-                    }
-
-                </div>
-
-            </div>
-        ;
-
-
-        const watchButton =
-            card.querySelector(".btn-watch");
-
-
-        /* =================================
-           WATCH BUTTON
-        ================================= */
-
-        if (live) {
-
-            watchButton.addEventListener(
-                "click",
-                function(event) {
-
-                    event.preventDefault();
-
-                    openQuality(match);
-
-                }
-            );
-
-        }
-
-
-        container.appendChild(card);
-
-    });
-}
-
-
-/* =========================================
-   SEARCH TOGGLE
-========================================= */
-
-searchIcon.addEventListener(
-    "click",
-    function() {
-
-        search.classList.toggle("hidden");
-
-        if (!search.classList.contains("hidden")) {
-
-            search.focus();
-
-        }
-
-    }
-);
-
-
-/* =========================================
-   SEARCH
-========================================= */
-
-search.addEventListener(
-    "input",
-    function() {
-
-        const value =
-            this.value
-                .toLowerCase()
-                .trim();
-
-
-        if (!value) {
-
-            renderMatches(allMatches);
-;
-
-
-    button.addEventListener(
-        "click",
-        function() {
-
-            const playerURL =
-                PLAYER_URL +
-                encodeURIComponent(streamURL);
-
-
-            window.location.href =
-                playerURL;
-
-        }
-    );
-
-
-    qualityList.appendChild(button);
-
-
-    modal.style.display = "flex";
-
-}
-
-
-/* =========================================
-   CLOSE MODAL
-========================================= */
-
-function closeModal() {
-
-    modal.style.display = "none";
-
-    qualityList.innerHTML = "";
-
-}
-
-
-closeModalButton.addEventListener(
-    "click",
-    closeModal
-);
-
-
-/* =========================================
-   CLOSE OUTSIDE MODAL
-========================================= */
-
-modal.addEventListener(
-    "click",
-    function(event) {
-
-        if (event.target === modal) {
-
-            closeModal();
-
-        }
-
-    }
-);
-
-
-/* =========================================
-   ESC KEY
-========================================= */
-
-document.addEventListener(
-    "keydown",
-    function(event) {
-
-        if (event.key === "Escape") {
-
-            closeModal();
-
-        }
-
-    }
-);
-
-
-/* =========================================
-   START
-========================================= */
-
-initApp();
-
-</script></body>
+</body>
 </html>
-<script>
-// alert('Join Our Telegram For More Live Links')
-         if (confirm("Join Our Telegram Channel @Cricinsider365") == true) {
-         window.open("https://t.me/+IhSW51QysxU3NzY1", '_blank');
-     }
-</script>
